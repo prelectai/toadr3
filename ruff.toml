@@ -77,6 +77,7 @@ ignore = [
     "ANN204", # Missing return type annotation for special method `__init__`
     "D100", # Missing docstring in public module
     "PLR0913", # Too many arguments in function definition
+    "PLR0917", # Too many positional arguments
     "SIM910", # Use dict.get("key") instead of dict.get("key", None)
 ]
 

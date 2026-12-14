@@ -34,7 +34,7 @@ def interval_period(
 def test_interval_periods() -> None:
     ip = interval_period("2021-01-01T00:00:00Z", "PT1H", "PT30M")
 
-    assert ip.start == datetime.datetime(2021, 1, 1, tzinfo=datetime.timezone.utc)
+    assert ip.start == datetime.datetime(2021, 1, 1, tzinfo=datetime.UTC)
     assert ip.duration == td(hours=1)
     assert ip.randomize_start == td(minutes=30)
 
@@ -85,7 +85,7 @@ def test_interval_period_to_json() -> None:
 def test_interval_periods_sub_second_precision_in_json() -> None:
     """Test that the IntervalPeriod model can handle sub-second precision."""
     ip = interval_period("2024-09-24T01:02:03.123456Z", "PT1H", "PT30M")
-    assert ip.start == datetime.datetime(2024, 9, 24, 1, 2, 3, 123456, tzinfo=datetime.timezone.utc)
+    assert ip.start == datetime.datetime(2024, 9, 24, 1, 2, 3, 123456, tzinfo=datetime.UTC)
     assert ip.duration == td(hours=1)
     assert ip.randomize_start == td(minutes=30)
 
