@@ -52,40 +52,40 @@ import toadr3
 
 
 OAUTH_CONFIG = toadr3.OAuthConfig(
-    token_url="",          # URL to the OAuth2 token endpoint
-    grant_type="",         # OAuth2 grant type
+    token_url="",  # URL to the OAuth2 token endpoint
+    grant_type="",  # OAuth2 grant type
     claims={"scope": ""},  # OAuth2 claims, for example 'scope'
-    client_id="",          # OAuth2 client ID or set to None use environment variable
-    client_secret="",      # OAuth2 secret or set to None use environment variable
+    client_id="",  # OAuth2 client ID or set to None use environment variable
+    client_secret="",  # OAuth2 secret or set to None use environment variable
 )
 
 VTN_URL = ""  # URL to the VTN
 
+
 async def main():
-  async with toadr3.ToadrClient(vtn_url=VTN_URL, oauth_config=OAUTH_CONFIG) as client:
-    programs = await client.get_programs()
-    for program in programs:
-      print(f"Program: ID={program.id}, Name={program.program_name}")
-        
-    events = await client.get_events()
-    for event in events:
-      print(f"Event: ID={event.id}, Name={event.event_name}, Date={event.created_date_time}")
+    async with toadr3.ToadrClient(vtn_url=VTN_URL, oauth_config=OAUTH_CONFIG) as client:
+        programs = await client.get_programs()
+        for program in programs:
+            print(f"Program: ID={program.id}, Name={program.program_name}")
 
-    report = toadr3.models.Report.create_report(
-      event=events[0],
-      client_name="ReadmeClient",
-      report_type="README_REPORT",
-      report_values=[True],
-    )
+        events = await client.get_events()
+        for event in events:
+            print(f"Event: ID={event.id}, Name={event.event_name}, Date={event.created_date_time}")
 
-    try:
-      result = await client.post_report(report)
-      print(f"Report created with ID={result.id}")
-    except toadr3.ToadrError as e:
-      print(f"ToadrError: {e}")
- 
+        report = toadr3.models.Report.create_report(
+            event=events[0],
+            client_name="ReadmeClient",
+            report_type="README_REPORT",
+            report_values=[True],
+        )
+
+        try:
+            result = await client.post_report(report)
+            print(f"Report created with ID={result.id}")
+        except toadr3.ToadrError as e:
+            print(f"ToadrError: {e}")
 
 
-if __name__ == '__main__':
-  asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
 ```

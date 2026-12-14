@@ -6,7 +6,7 @@ from testdata import create_event
 
 import toadr3
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 def test_event() -> None:

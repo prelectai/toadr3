@@ -49,7 +49,7 @@ def test_interval_with_interval_period() -> None:
 
     assert interval.id == 9
     assert interval.has_interval_period() is True
-    expected_start_time = datetime.datetime(2024, 8, 15, 10, tzinfo=datetime.timezone.utc)
+    expected_start_time = datetime.datetime(2024, 8, 15, 10, tzinfo=datetime.UTC)
     assert interval.interval_period is not None
     assert interval.interval_period.start == expected_start_time
     assert interval.interval_period.duration == datetime.timedelta(minutes=15)

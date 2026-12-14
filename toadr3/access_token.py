@@ -182,7 +182,7 @@ class AccessToken:
         """
         self._token = token
         time_delta = datetime.timedelta(seconds=expires_in)
-        self._expires_at = datetime.datetime.now(tz=datetime.timezone.utc) + time_delta
+        self._expires_at = datetime.datetime.now(tz=datetime.UTC) + time_delta
 
     @property
     def token(self) -> str:
@@ -197,12 +197,12 @@ class AccessToken:
     @property
     def expires_in(self) -> int:
         """The time in seconds until the token expires."""
-        expires_in = self._expires_at - datetime.datetime.now(tz=datetime.timezone.utc)
+        expires_in = self._expires_at - datetime.datetime.now(tz=datetime.UTC)
         return int(expires_in.total_seconds())
 
     def is_expired(self) -> bool:
         """Check if the token is expired."""
-        time_delta = self._expires_at - datetime.datetime.now(tz=datetime.timezone.utc)
+        time_delta = self._expires_at - datetime.datetime.now(tz=datetime.UTC)
         return time_delta < datetime.timedelta(seconds=60)
 
     def __str__(self) -> str:

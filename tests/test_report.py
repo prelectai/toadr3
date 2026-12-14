@@ -6,7 +6,7 @@ from testdata import create_event, create_report
 
 from toadr3.models import Event, Interval, Report, ReportData, ValuesMap
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 def test_report() -> None:

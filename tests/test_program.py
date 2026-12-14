@@ -4,7 +4,7 @@ from testdata import create_program
 
 import toadr3
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 def test_program_defaults() -> None:

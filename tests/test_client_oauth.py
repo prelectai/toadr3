@@ -28,7 +28,7 @@ async def test_token_expiry(client: toadr3.ToadrClient) -> None:
 
     # move expiry timestamp
     assert client._token is not None  # noqa: SLF001
-    client._token._expires_at = datetime.datetime.now(tz=datetime.timezone.utc)  # noqa: SLF001
+    client._token._expires_at = datetime.datetime.now(tz=datetime.UTC)  # noqa: SLF001
     assert token.is_expired()
 
     new_token = await client.token
