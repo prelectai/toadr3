@@ -21,19 +21,36 @@ async def default_error_handler(response: aiohttp.ClientResponse, msg: str | Non
     ToadrError
         Raises a ToadrError from a Problem JSON response.
     """
-    json_response = await response.json()  # JSON should be of type Problem schema
     status = response.status
 
     message = ""
     if msg is not None:
         message = f"{msg} "
 
-    if "title" in json_response:
+    try:
+        # Do not enforce the JSON content type, as some proxies set a wrong
+        # content type on the response. A body that is not JSON at all, such
+        # as an HTML error page, is still reported as a ToadrError.
+        json_response = await response.json(content_type=None)
+    except ValueError:
+        body = await response.text()
+        message += f"Unexpected response body ({response.content_type})"
+        if body:
+            message += f" {status} - {body}"
+        raise ToadrError(
+            message,
+            status_code=status,
+            reason=response.reason,
+            headers=response.headers,  # type: ignore[arg-type]
+            json_response=body.encode(),
+        ) from None
+
+    if isinstance(json_response, dict) and "title" in json_response:
         message += json_response["title"]
     else:
         message += f"Unexpected response type: {json_response}"
 
-    if "detail" in json_response:
+    if isinstance(json_response, dict) and "detail" in json_response:
         message = f"{message} {status} - {json_response['detail']}"
 
     raise ToadrError(
